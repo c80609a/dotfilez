@@ -1,0 +1,9 @@
+<keymap version="1" name="KDE copy" parent="Default for KDE">
+  <action id="ActivateBookmarksToolWindow" />
+  <action id="ActivateVersionControlToolWindow">
+    <keyboard-shortcut first-keystroke="alt 9" />
+    <keyboard-shortcut first-keystroke="alt page_up" />
+  </action>
+  <action id="FocusMainToolbar" />
+  <action id="RunAnything" />
+</keymap>
