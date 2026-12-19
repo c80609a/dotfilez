@@ -121,3 +121,14 @@ if ! shopt -oq posix; then
   fi
 fi
 alias hist='history | batcat -l bash -pp'
+
+# The function dotsync copies the changed live dotfiles into the chezmoi repo, then commits and pushes them to GitHub.
+# The first argument is the commit message (default: "Update dotfiles").
+dotsync() {
+    local repo
+    repo="$(chezmoi source-path)" || return
+    chezmoi re-add \
+        && git -C "$repo" add -A \
+        && git -C "$repo" commit -m "${1:-Update dotfiles}" \
+        && git -C "$repo" push
+}
